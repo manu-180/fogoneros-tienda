@@ -768,6 +768,16 @@ add_filter('woocommerce_product_variation_title_include_attributes', function ($
 	return fmw_on() ? false : $v;
 });
 
+add_filter('wc_get_price_decimals', function ($d) {
+	return fmw_on() ? 0 : $d;
+}, 20);
+
+add_filter('woocommerce_cart_item_thumbnail', function ($html, $item) {
+	if (!fmw_on() || empty($item['product_id'])) return $html;
+	$r = fmw_recorte($item['product_id']);
+	return $r ? '<img src="' . esc_url($r) . '" alt="" width="152" height="152" loading="lazy">' : $html;
+}, 20, 2);
+
 add_filter('woocommerce_get_price_html', function ($html, $p) {
 	if (!fmw_on() || is_admin() || !$p->is_type('variable')) return $html;
 	return fmw_precio_bloque($p);
@@ -1233,7 +1243,8 @@ body.fmw{margin:0;background:var(--cn)!important;color:var(--tx)!important;font:
 .fmw-woo a.remove{display:grid!important;place-items:center;width:32px;height:32px;border-radius:99px;color:var(--gr)!important;background:var(--cn);text-decoration:none;font-size:20px}
 .fmw-woo a.remove:hover{background:#c0392b;color:#fff!important}
 .fmw-woo .quantity input.qty{width:70px;height:44px;border-radius:12px;border:1.5px solid var(--ln);text-align:center;font:inherit;background:#fff}
-.fmw-woo .actions .coupon,.fmw-woo button[name=update_cart],.fmw-woo .woocommerce-shipping-calculator{display:none!important}
+.fmw-woo .actions .coupon,.fmw-woo .woocommerce-shipping-calculator{display:none!important}
+.fmw-woo table.shop_table td.actions{text-align:right}
 .fmw-woo .actions{padding:0!important;border:0!important}
 .fmw-woo .cart-collaterals{display:flex;justify-content:flex-end;margin-top:28px}
 .fmw-woo .cart_totals{width:min(440px,100%)}
@@ -1243,6 +1254,9 @@ body.fmw{margin:0;background:var(--cn)!important;color:var(--tx)!important;font:
 .fmw-woo .checkout-button:hover,.fmw-woo #place_order:hover,.fmw-woo button.button:hover,.fmw-woo a.button:hover{background:var(--br2)!important}
 .fmw-woo #place_order:active{transform:scale(.98)}
 .fmw-woo .return-to-shop .button{width:auto}
+.fmw-woo button.button[name=update_cart]{width:auto!important;min-height:44px;margin:12px 16px;background:transparent!important;color:var(--tx)!important;box-shadow:0 0 0 1.5px var(--ln);font-size:15px!important}
+.fmw-woo button.button[name=update_cart]:disabled{display:none!important}
+.fmw-woo button.button[name=update_cart]:hover{background:var(--cn)!important}
 .fmw-woo .cart-empty{font-size:18px}
 .fmw-woo form.checkout{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
 .fmw-woo form.checkout>.woocommerce-NoticeGroup{grid-column:1/-1}
