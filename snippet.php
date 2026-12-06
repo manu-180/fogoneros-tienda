@@ -29,7 +29,7 @@ function fmw_recorte($id) {
 }
 
 function fmw_es_flyer($url) {
-	return (bool) preg_match('~/img-(10|16|19|35|44|48|52|53|62|67|74|76)(-\d+)?(-scaled)?\.~', (string) $url);
+	return (bool) preg_match('~/img-(10|16|19|35|44|48|52|53|62|67|74|76)(-[\dx]+|-scaled)*\.~', (string) $url);
 }
 
 function fmw_m($n) {
@@ -960,8 +960,8 @@ body.fmw{margin:0;background:var(--cn)!important;color:var(--tx)!important;font:
 .fmw-saltar{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:100}.fmw-saltar:focus{left:8px}
 .joinchat,.wa-order-button,.wa-order-class,#wa-order-button,.wa-order-button-under-atc,.wa-order-button-shortdesc,.wa-order-button-after-atc,.wc-block-components-notice-banner+.wa-order-button{display:none!important}
 .fmw-wrap{width:min(1240px,100% - 40px);margin-inline:auto}
-.fmw-kicker{font:600 12px/1 var(--ff);letter-spacing:.16em;text-transform:uppercase;color:#e9a27c;margin-bottom:18px}
-.fmw-kicker--osc{color:var(--br)}
+.fmw .fmw-kicker{display:block;font:600 12px/1.2 var(--ff);letter-spacing:.16em;text-transform:uppercase;color:#e9a27c;margin:0 0 18px}
+.fmw .fmw-kicker--osc{color:var(--br)}
 .fmw-h1{font:800 clamp(40px,6vw,72px)/.92 var(--fd)!important;text-transform:uppercase;letter-spacing:.005em!important}
 .fmw-h2{font:800 clamp(34px,4.4vw,56px)/.95 var(--fd)!important;text-transform:uppercase}
 .fmw-h2--claro{color:var(--cn)}
@@ -1288,7 +1288,7 @@ body.fmw{margin:0;background:var(--cn)!important;color:var(--tx)!important;font:
 .fmw-gracias{max-width:640px;margin:24px auto 48px;text-align:center;display:grid;gap:16px;justify-items:center}
 .fmw-gracias__ic{width:72px;height:72px;border-radius:99px;display:grid;place-items:center;background:var(--br);color:#fff;animation:fmwFoto .7s var(--sp) both}
 .fmw-gracias__ic .fmw-i{width:36px;height:36px;stroke-width:2.2}
-.fmw-gracias .fmw-kicker{margin:8px 0 0}
+.fmw .fmw-gracias .fmw-kicker{margin:8px 0 0}
 .fmw-gracias p:not(.fmw-kicker){color:var(--gr);font-size:18px}
 .fmw-gracias .fmw-btn{margin-top:8px}
 .fmw-woo .woocommerce-order-overview{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0;margin:0 0 32px}
