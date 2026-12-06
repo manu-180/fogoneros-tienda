@@ -640,7 +640,7 @@ function fmw_producto() {
 				<input type="hidden" name="product_id" value="<?php echo (int) $p->get_id(); ?>">
 				<input type="hidden" name="quantity" value="1">
 				<input type="hidden" name="fmw_directo" value="1">
-				<button class="fmw-btn fmw-btn--brasa fmw-btn--xl" type="submit" data-comprar><span data-b><?php echo esc_html(fmw_boton($def)); ?></span><?php echo fmw_icono('flecha'); ?></button>
+				<button class="fmw-btn fmw-btn--brasa fmw-btn--xl" type="submit" data-comprar><span data-btxt><?php echo esc_html(fmw_boton($def)); ?></span><?php echo fmw_icono('flecha'); ?></button>
 				<a class="fmw-btn fmw-btn--linea fmw-btn--xl" href="<?php echo esc_url(fmw_wa('Quiero consultar por el ' . $titulo . '.')); ?>" target="_blank" rel="noopener"><?php echo fmw_icono('wa'); ?>Consultar por WhatsApp</a>
 			</form>
 			<?php else : ?>
@@ -1360,9 +1360,9 @@ if(g){var v=$('[data-gal-v]',g),th=$$('[data-gal-i]',g);
 th.forEach(function(t){t.addEventListener('click',function(){var i=+t.dataset.galI;v.scrollTo({left:v.clientWidth*i,behavior:red?'auto':'smooth'})})});
 v.addEventListener('scroll',function(){var i=Math.round(v.scrollLeft/v.clientWidth);th.forEach(function(t,k){t.setAttribute('aria-selected',k===i)})},{passive:true});}
 var f=$('[data-form]');
-if(f){var tot=$('.fmw-total',f),at=$('[data-attr]',f),bt=$('[data-b]',f),m2=$('[data-total-m2]'),l2=$('[data-total-l2]');
+if(f){var tot=$('.fmw-total',f),at=$('[data-attr]',f),bt=$('[data-btxt]',f),m2=$('[data-total-m2]'),l2=$('[data-total-l2]');
 $$('input[name=variation_id]',f).forEach(function(r){r.addEventListener('change',function(){if(!r.checked)return;at.value=r.dataset.slug;$('[data-total-l]',f).textContent=r.dataset.l;$('[data-total-m]',f).textContent=r.dataset.m;$('[data-total-n]',f).textContent=r.dataset.n;bt.textContent=r.dataset.b;if(m2){m2.textContent=r.dataset.m;l2.textContent=r.dataset.l}tot.classList.remove('is-cambio');void tot.offsetWidth;tot.classList.add('is-cambio');})});
-f.addEventListener('submit',function(){var s=$('[data-comprar]',f);s.disabled=true;s.style.opacity=.7;$('[data-b]',s).textContent='Un momento…';});
+f.addEventListener('submit',function(){var s=$('[data-comprar]',f);s.disabled=true;s.style.opacity=.7;$('[data-btxt]',s).textContent='Un momento…';});
 var br=$('[data-barra]'),bb=$('[data-barra-btn]'),cb=$('[data-comprar]',f);
 if(br&&'IntersectionObserver' in window){new IntersectionObserver(function(es){var e=es[0];var fuera=!e.isIntersecting&&e.boundingClientRect.top<0;br.classList.toggle('is-on',fuera);br.setAttribute('aria-hidden',!fuera);bb.tabIndex=fuera?0:-1;}).observe(cb);bb.addEventListener('click',function(){$('.fmw-ops',f).scrollIntoView({behavior:red?'auto':'smooth',block:'center'})});}}
 var fab=$('[data-fab]');
