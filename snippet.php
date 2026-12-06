@@ -1358,7 +1358,7 @@ body.fmw{margin:0;background:var(--cn)!important;color:var(--tx)!important;font:
 @media (max-width:980px){.fmw-nav,.fmw-top__wa{display:none}.fmw-burger{display:grid;place-items:center}.fmw-top__in{height:64px}.fmw-logo img{height:34px}}
 @media (min-width:981px){.fmw-sheet{display:none!important}}
 
-.fmw-hero{background:var(--c0);color:var(--cn);position:relative;overflow:hidden}
+.fmw-hero{background:var(--c0);color:var(--cn);position:relative;overflow:hidden;overflow:clip}
 .fmw-hero::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:80%;background:radial-gradient(closest-side,rgba(214,82,28,.18),transparent);pointer-events:none}
 .fmw-hero__in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 48px;position:relative}
 .fmw-hero__h{font:900 clamp(56px,8.6vw,128px)/.86 var(--fd)!important;text-transform:uppercase;letter-spacing:-.005em!important;margin-bottom:26px!important;animation:fmwSube .9s var(--sp) both}
@@ -1675,7 +1675,8 @@ html.fmw-bloq{overflow:hidden}
 .fmw-cj__x:hover{background:var(--pd)}
 .fmw-cj__x:active{transform:scale(.92)}
 .fmw-cj__cuerpo{flex:1;display:flex;flex-direction:column;min-height:0}
-.fmw-cj__items{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 24px}
+.admin-bar .fmw-cj__p{top:32px}
+.fmw-cj__items{flex:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:8px 24px}
 .fmw-ci{position:relative;display:grid;grid-template-columns:88px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--ln);transition:opacity .25s,transform .35s var(--sp)}
 .fmw-ci:last-child{border-bottom:0}
 .fmw-ci.is-sale{opacity:0;transform:translateX(30px)}
@@ -1687,7 +1688,7 @@ html.fmw-bloq{overflow:hidden}
 .fmw-ci__pago{font-size:13.5px;color:var(--gr)}
 .fmw-ci__abajo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
 .fmw-ci__m{font:800 22px/1 var(--fd);letter-spacing:.01em}
-.fmw-ci__x{position:absolute;top:14px;right:-6px;width:36px;height:36px;border-radius:99px;display:grid;place-items:center;color:var(--gr);transition:background-color .2s,color .2s}
+.fmw-ci__x{position:absolute;top:12px;right:0;width:36px;height:36px;border-radius:99px;display:grid;place-items:center;color:var(--gr);transition:background-color .2s,color .2s}
 .fmw-ci__x .fmw-i{width:17px;height:17px}
 .fmw-ci__x:hover{background:var(--pd);color:var(--tx)}
 .fmw-cant{display:inline-flex;align-items:center;border-radius:99px;box-shadow:0 0 0 1.5px var(--ln);background:#fff}
