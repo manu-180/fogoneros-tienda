@@ -898,6 +898,27 @@ add_filter('woocommerce_checkout_fields', function ($f) {
 	return $f;
 }, 50);
 
+add_filter('woocommerce_get_country_locale', function ($l) {
+	if (!fmw_on()) return $l;
+	$l['AR'] = array_merge(isset($l['AR']) ? $l['AR'] : [], [
+		'address_1' => ['label' => 'Calle y número', 'required' => false, 'placeholder' => ''],
+		'city' => ['label' => 'Localidad', 'required' => false],
+		'state' => ['label' => 'Provincia', 'required' => false],
+		'postcode' => ['label' => 'Código postal', 'required' => false],
+	]);
+	return $l;
+}, 50);
+
+add_filter('woocommerce_cart_needs_shipping_address', function ($v) {
+	return fmw_on() ? false : $v;
+});
+
+add_filter('gettext', function ($t, $orig, $dom) {
+	if ($dom !== 'woocommerce' || !function_exists('is_checkout') || !fmw_on()) return $t;
+	$m = ['Billing details' => 'Tus datos', 'Billing &amp; Shipping' => 'Tus datos', 'Additional information' => 'Algo más', 'Shipping' => 'Entrega', 'Proceed to checkout' => 'Continuar con la compra', 'Cart totals' => 'Resumen'];
+	return isset($m[$orig]) ? $m[$orig] : $t;
+}, 20, 3);
+
 function fmw_es_retiro() {
 	$m = WC()->session ? (array) WC()->session->get('chosen_shipping_methods') : [];
 	foreach ($m as $x) { if (strpos((string) $x, 'local_pickup') === 0) return true; }
