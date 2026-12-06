@@ -3,7 +3,7 @@
 
 if (!defined('ABSPATH')) return;
 
-defined('FMW_PUBLICO') || define('FMW_PUBLICO', false);
+defined('FMW_PUBLICO') || define('FMW_PUBLICO', true);
 defined('FMW_WA') || define('FMW_WA', '5491171070390');
 defined('FMW_ATTR') || define('FMW_ATTR', 'pa_metodos-de-pago');
 defined('FMW_MAPS') || define('FMW_MAPS', 'https://www.google.com/maps/search/?api=1&query=Altos+del+Encuentro+Mall+Av.+Juan+Domingo+Peron+4175+Benavidez');
