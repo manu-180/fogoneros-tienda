@@ -919,6 +919,20 @@ add_filter('gettext', function ($t, $orig, $dom) {
 	return isset($m[$orig]) ? $m[$orig] : $t;
 }, 20, 3);
 
+add_filter('woocommerce_cart_item_name', function ($name, $item) {
+	if (!fmw_on() || empty($item['data'])) return $name;
+	$t = fmw_partes_nombre($item['data']->get_name())[0];
+	return is_cart() ? '<a href="' . esc_url(get_permalink($item['product_id'])) . '">' . esc_html($t) . '</a>' : esc_html($t);
+}, 20, 2);
+
+add_action('woocommerce_review_order_before_payment', function () {
+	if (!fmw_on()) return;
+	$t = fmw_tipos_carrito();
+	if (!isset($t['cuotas'])) return;
+	$o = $t['cuotas'];
+	echo '<div class="fmw-aviso">' . fmw_icono('tarjeta') . '<p>Elegiste <b>' . (int) $o['n'] . ' cuotas fijas</b>. En Mercado Pago seleccioná <b>' . (int) $o['n'] . ' cuotas</b> para pagarlo así.</p></div>';
+});
+
 function fmw_es_retiro() {
 	$m = WC()->session ? (array) WC()->session->get('chosen_shipping_methods') : [];
 	foreach ($m as $x) { if (strpos((string) $x, 'local_pickup') === 0) return true; }
@@ -1258,7 +1272,12 @@ body.fmw{margin:0;background:var(--cn)!important;color:var(--tx)!important;font:
 .fmw-woo table.shop_table thead th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gr);font-weight:600}
 .fmw-woo .product-thumbnail img{width:76px;border-radius:12px;background:var(--pd)}
 .fmw-woo .product-name a{font-weight:700;text-decoration:none}
-.fmw-woo dl.variation{margin:6px 0 0;display:flex;gap:6px;font-size:14px;color:var(--gr)}
+.fmw-woo dl.variation{margin:6px 0 0;display:block;font-size:14px;color:var(--gr)}
+.fmw-woo dl.variation dt,.fmw-woo dl.variation dd{display:inline;float:none}
+.fmw-woo dl.variation dd p{display:inline}
+.fmw-woo .woocommerce-shipping-fields{display:none}
+.fmw-aviso{display:flex;gap:12px;align-items:flex-start;margin:20px 0 4px;padding:14px 16px;border-radius:14px;background:#fff4ec;box-shadow:0 0 0 1px rgba(214,82,28,.25);font-size:14.5px}
+.fmw-aviso .fmw-i{color:var(--br);margin-top:1px}
 .fmw-woo dl.variation dt,.fmw-woo dl.variation dd{margin:0;padding:0}
 .fmw-woo dl.variation dd p{margin:0}
 .fmw-woo a.remove{display:grid!important;place-items:center;width:32px;height:32px;border-radius:99px;color:var(--gr)!important;background:var(--cn);text-decoration:none;font-size:20px}
